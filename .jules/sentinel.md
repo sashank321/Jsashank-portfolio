@@ -9,3 +9,7 @@
 
 ## 2026-12-03 - Preserve existing PR history during integration
 **Resolution:** Retain original commits and dates through merge ancestry. Resolve duplicate header and journal edits into the tested implementation. Keep the current Sashank identity when integrating the unrelated Yashwanth customization inherited by PRs #15-20. Retain the existing dependency versions rather than incidental lockfile refreshes or widened ESLint ranges.
+
+## 2026-12-03 - Keep font loading independent of build-time network responses
+**Finding:** One preview failed in the Google Fonts loader with the extensionless-font-URL issue tracked at https://github.com/vercel/next.js/issues/99114.
+**Resolution:** Bundle the existing Latin variable WOFF2 files and licenses locally. Preserve family names, weights, styles, preloads, and fallback metrics so the UI and particle canvas continue using the same fonts.
