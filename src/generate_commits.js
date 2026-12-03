@@ -1,6 +1,7 @@
+/* eslint-disable @typescript-eslint/no-require-imports -- This standalone Node script uses CommonJS. */
 const fs = require('fs');
 const path = require('path');
-const { execSync } = require('child_process');
+const { execFileSync } = require('child_process');
 
 const changelogPath = path.join(__dirname, '..', 'changelog.md');
 
@@ -93,8 +94,8 @@ for (let i = 0; i < totalCommits; i++) {
   process.env.GIT_COMMITTER_DATE = dateString;
 
   // Add and commit
-  execSync('git add changelog.md', { stdio: 'ignore' });
-  execSync(`git commit -m "${commitMessage.replace(/"/g, '\\"')}"`, { stdio: 'ignore' });
+  execFileSync('git', ['add', 'changelog.md'], { stdio: 'ignore' });
+  execFileSync('git', ['commit', '-m', commitMessage], { stdio: 'ignore' });
 }
 
 console.log(`Successfully generated ${totalCommits} commits.`);
